@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apex Engineering Constructor | Civil Construction & Infrastructure</title>
+<meta name="description" content="Apex Engineering Constructor — delivering reliable civil construction, infrastructure and building works with precision, safety and long-term value." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --primary:#f59e0b;
+  --primary-dark:#d97706;
+  --dark:#0f172a;
+  --dark-2:#1e293b;
+  --gray:#64748b;
+  --light:#f8fafc;
+  --white:#ffffff;
+  --green:#25d366;
+  --green-dark:#128c7e;
+  --radius:10px;
+  --shadow:0 10px 30px rgba(15,23,42,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;color:var(--dark);background:var(--white);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Barlow Condensed',sans-serif;line-height:1.15;letter-spacing:.5px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:0 auto}
+.section{padding:90px 0}
+.section-tag{display:inline-block;background:rgba(245,158,11,.12);color:var(--primary-dark);font-weight:700;font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;padding:6px 16px;border-radius:30px;margin-bottom:14px}
+.section-tag.light{background:rgba(255,255,255,.15);color:#fcd34d}
+.section-head{text-align:center;max-width:700px;margin:0 auto 55px}
+.section-head h2{font-size:2.4rem;margin-bottom:14px}
+.section-head p{color:var(--gray)}
+.accent{color:var(--primary)}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;padding:13px 30px;border-radius:6px;font-weight:700;font-size:.95rem;letter-spacing:.5px;cursor:pointer;border:2px solid transparent;transition:.3s}
+.btn-primary{background:var(--primary);color:var(--dark)}
+.btn-primary:hover{background:var(--primary-dark);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-outline{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-outline:hover{background:#fff;color:var(--dark)}
+.btn-light{background:#fff;color:var(--dark)}
+.btn-light:hover{background:var(--primary);color:var(--dark)}
+.btn-full{width:100%}
+
+/* ---------- Navbar ---------- */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:.35s}
+.navbar.scrolled{background:rgba(15,23,42,.97);padding:10px 0;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:#fff}
+.logo-mark{width:42px;height:42px;background:var(--primary);color:var(--dark);font-family:'Barlow Condensed';font-weight:700;font-size:1.5rem;display:grid;place-items:center;border-radius:8px}
+.logo-text{font-family:'Barlow Condensed';font-size:1.25rem;font-weight:700;line-height:1}
+.logo-text em{display:block;font-style:normal;font-size:.62rem;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:#cbd5e1}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:#e2e8f0;font-weight:600;font-size:.95rem;position:relative;padding:4px 0}
+.nav-links a:not(.btn)::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--primary);transition:.3s}
+.nav-links a:not(.btn):hover::after,.nav-links a.active:not(.btn)::after{width:100%}
+.nav-links a.active:not(.btn){color:var(--primary)}
+.nav-cta{padding:9px 22px;font-size:.85rem}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;z-index:1001}
+.hamburger span{width:26px;height:3px;background:#fff;border-radius:2px;transition:.3s}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;align-items:center;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.hero-slide.active{opacity:1;pointer-events:auto}
+.hero-content{color:#fff;max-width:720px}
+.hero-tag{display:inline-block;background:var(--primary);color:var(--dark);font-weight:700;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:4px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);text-transform:uppercase;margin-bottom:18px}
+.hero p{font-size:1.15rem;color:#cbd5e1;max-width:560px;margin-bottom:32px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.hero-dots{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+.hero-dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;cursor:pointer;transition:.3s}
+.hero-dots button.active{background:var(--primary);border-color:var(--primary)}
+
+/* ---------- Stats ---------- */
+.stats{background:var(--dark);padding:46px 0;position:relative}
+.stats::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--primary)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat h3{font-size:3rem;color:var(--primary)}
+.stat h3::after{content:'+'}
+.stat p{color:#94a3b8;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:.85rem}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.about-img{position:relative}
+.about-img img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-badge{position:absolute;bottom:-24px;right:-14px;background:var(--primary);color:var(--dark);padding:20px 26px;border-radius:var(--radius);text-align:center;box-shadow:var(--shadow)}
+.about-badge strong{display:block;font-family:'Barlow Condensed';font-size:2rem;line-height:1}
+.about-badge span{font-size:.8rem;font-weight:600;letter-spacing:.5px}
+.about-text h2{font-size:2.3rem;margin-bottom:18px}
+.about-text p{color:var(--gray);margin-bottom:16px}
+.check-list{list-style:none;margin:22px 0 30px}
+.check-list li{padding:8px 0 8px 34px;position:relative;font-weight:600}
+.check-list li::before{content:'✔';position:absolute;left:0;top:8px;width:22px;height:22px;background:rgba(245,158,11,.15);color:var(--primary-dark);border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+
+/* ---------- Services ---------- */
+.services{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.service-card{background:#fff;padding:36px 28px;border-radius:var(--radius);border-bottom:4px solid transparent;box-shadow:0 4px 18px rgba(15,23,42,.06);transition:.35s}
+.service-card:hover{transform:translateY(-8px);border-bottom-color:var(--primary);box-shadow:var(--shadow)}
+.service-icon{font-size:2.4rem;width:72px;height:72px;background:rgba(245,158,11,.12);border-radius:14px;display:grid;place-items:center;margin-bottom:20px}
+.service-card h3{font-size:1.35rem;margin-bottom:10px}
+.service-card p{color:var(--gray);font-size:.95rem}
+
+/* ---------- Why ---------- */
+.why{background:linear-gradient(rgba(15,23,42,.94),rgba(15,23,42,.94)),url('https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?auto=format&fit=crop&w=1600&q=80') center/cover fixed;color:#fff}
+.why .section-head h2{color:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:34px 26px;transition:.35s}
+.why-card:hover{background:rgba(245,158,11,.12);border-color:var(--primary);transform:translateY(-6px)}
+.why-num{font-family:'Barlow Condensed';font-size:2.6rem;font-weight:700;color:var(--primary);opacity:.85;margin-bottom:8px}
+.why-card h3{font-size:1.3rem;margin-bottom:10px}
+.why-card p{color:#cbd5e1;font-size:.94rem}
+
+/* ---------- Projects ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.project-card{position:relative;border-radius:var(--radius);overflow:hidden;height:280px;cursor:pointer}
+.project-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.project-card:hover img{transform:scale(1.1)}
+.project-info{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(transparent,rgba(15,23,42,.92));color:#fff;transform:translateY(12px);transition:.35s}
+.project-card:hover .project-info{transform:translateY(0)}
+.project-info span{color:var(--primary);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.project-info h3{font-size:1.25rem;margin-top:4px}
+
+/* ---------- Certificates ---------- */
+.certs{background:var(--light)}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cert-card{background:#fff;text-align:center;padding:44px 30px;border-radius:var(--radius);box-shadow:0 4px 18px rgba(15,23,42,.06);border-top:5px solid var(--primary);transition:.35s}
+.cert-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.cert-badge{width:74px;height:74px;margin:0 auto 20px;border:3px solid var(--primary);border-radius:50%;display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:700;font-size:1.3rem;color:var(--primary-dark)}
+.cert-card h3{font-size:1.4rem;margin-bottom:10px}
+.cert-card p{color:var(--gray);font-size:.94rem}
+
+/* ---------- CTA Banner ---------- */
+.cta-banner{background:var(--primary);padding:56px 0}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta-inner h2{color:var(--dark);font-size:2rem}
+.cta-inner p{color:rgba(15,23,42,.75);font-weight:600}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.contact-info h2{font-size:2.3rem;margin-bottom:14px}
+.contact-info>p{color:var(--gray);margin-bottom:30px}
+.contact-item{display:flex;gap:16px;margin-bottom:22px}
+.ci-icon{width:48px;height:48px;flex-shrink:0;background:rgba(245,158,11,.12);border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
+.contact-item h4{font-size:1.05rem}
+.contact-item p{color:var(--gray);font-size:.94rem}
+.contact-form{background:#fff;padding:40px;border-radius:var(--radius);box-shadow:var(--shadow);border-top:5px solid var(--primary)}
+.contact-form h3{font-size:1.5rem;margin-bottom:22px}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:13px 16px;margin-bottom:16px;border:1.5px solid #e2e8f0;border-radius:6px;font-family:inherit;font-size:.95rem;transition:.3s;background:var(--light)}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--primary);background:#fff}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-note{margin-top:12px;font-weight:600;color:var(--green-dark);text-align:center}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--dark);color:#94a3b8;padding:70px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px}
+.footer-logo{margin-bottom:16px}
+.footer h4{color:#fff;font-size:1.15rem;margin-bottom:18px}
+.footer a{display:block;padding:5px 0;transition:.25s;font-size:.94rem}
+.footer a:hover{color:var(--primary);padding-left:6px}
+.footer p{font-size:.94rem;padding:4px 0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:20px 0;text-align:center;font-size:.88rem}
+
+/* ---------- Floating WhatsApp ---------- */
+.whatsapp-float{position:fixed;bottom:26px;right:26px;z-index:1500;width:58px;height:58px;background:var(--green);color:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 20px rgba(18,140,126,.45);transition:.3s;animation:pulse 2.4s infinite}
+.whatsapp-float:hover{transform:scale(1.1);background:var(--green-dark)}
+.whatsapp-float svg{width:30px;height:30px}
+.whatsapp-tip{position:absolute;right:70px;top:50%;transform:translateY(-50%);background:var(--dark);color:#fff;font-size:.82rem;font-weight:600;padding:7px 14px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.3s}
+.whatsapp-float:hover .whatsapp-tip{opacity:1;right:74px}
+@keyframes pulse{0%{box-shadow:0 6px 20px rgba(18,140,126,.45),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 6px 20px rgba(18,140,126,.45),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 6px 20px rgba(18,140,126,.45),0 0 0 0 rgba(37,211,102,0)}}
+
+/* ---------- Back to top ---------- */
+.back-to-top{position:fixed;bottom:26px;left:26px;z-index:1400;width:46px;height:46px;border:none;border-radius:50%;background:var(--dark);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+.back-to-top.show{opacity:1;pointer-events:auto}
+.back-to-top:hover{background:var(--primary);color:var(--dark)}
+
+/* ---------- Reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:992px){
+  .services-grid,.projects-grid,.certs-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-img{max-width:560px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .section{padding:64px 0}
+  .hamburger{display:flex}
+  .nav-links{position:fixed;top:0;right:-100%;height:100vh;width:min(320px,80%);background:var(--dark);flex-direction:column;justify-content:center;gap:26px;transition:right .4s ease;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+  .nav-links.open{right:0}
+  .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid,.projects-grid,.certs-grid,.why-grid,.form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .about-badge{right:8px;bottom:-18px;padding:14px 18px}
+  .hero-btns .btn{width:100%;text-align:center}
+  .whatsapp-float{bottom:18px;right:18px}
+}
+
+/* ---------- Developer credit ---------- */
+.dev-credit{margin-top:8px;font-size:.85rem;color:#64748b}
+.dev-credit strong{color:#f59e0b}
+.dev-credit a{display:inline;padding:0;color:#94a3b8}
+.dev-credit a:hover{color:#f59e0b}
+
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">A</span>
+      <span class="logo-text">APEX <em>Engineering Constructor</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certifications</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn btn-primary nav-cta">Get a Quote</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO SLIDER ============ -->
+<section class="hero" id="home">
+  <div class="hero-slide active" style="background-image:linear-gradient(rgba(15,23,42,.72),rgba(15,23,42,.78)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80')">
+    <div class="container hero-content">
+      <span class="hero-tag">Civil Works & Site Development</span>
+      <h1>Build With <span class="accent">Confidence</span></h1>
+      <p>Delivering reliable civil construction and public-sector solutions with precision, compliance, and long-term value.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Start Your Project</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-slide" style="background-image:linear-gradient(rgba(15,23,42,.72),rgba(15,23,42,.78)),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80')">
+    <div class="container hero-content">
+      <span class="hero-tag">Roads, Utilities & Infrastructure</span>
+      <h1>Strong Foundations.<br><span class="accent">Better Communities.</span></h1>
+      <p>Our team delivers resilient infrastructure that supports safe, efficient, and lasting public development.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Our Work</a>
+        <a href="#about" class="btn btn-outline">About Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-slide" style="background-image:linear-gradient(rgba(15,23,42,.72),rgba(15,23,42,.78)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80')">
+    <div class="container hero-content">
+      <span class="hero-tag">Government & Institutional Works</span>
+      <h1>Built for <span class="accent">High Standards</span></h1>
+      <p>From site preparation to major public works, we execute construction projects with accountability and quality.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Request Consultation</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><h3 class="counter" data-target="15">0</h3><p>Years of Experience</p></div>
+    <div class="stat"><h3 class="counter" data-target="120">0</h3><p>Projects Completed</p></div>
+    <div class="stat"><h3 class="counter" data-target="85">0</h3><p>Happy Clients</p></div>
+    <div class="stat"><h3 class="counter" data-target="240">0</h3><p>Skilled Professionals</p></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80" alt="Apex Engineering team on site" />
+    </div>
+    <div class="about-text reveal">
+      <span class="section-tag">About Us</span>
+      <h2>Engineering Trust From the Ground Up</h2>
+      <p>Apex Engineering Constructor is a civil construction and engineering company focused on delivering dependable infrastructure and building works for public and private sector clients.</p>
+      <p>With a disciplined approach to planning, execution, and compliance, we support projects that demand performance, safety, and professionalism at every stage — from the first survey stake to final handover. Under the leadership of our CEO, <strong>Naveed Umer</strong>, the company has built a reputation for integrity and dependable delivery.</p>
+      <ul class="check-list">
+        <li>Licensed & insured engineering contractor</li>
+        <li>ISO-aligned quality, safety & environmental management</li>
+        <li>In-house engineering, planning & project management teams</li>
+        <li>Transparent reporting and on-time delivery</li>
+      </ul>
+      <a href="#services" class="btn btn-primary">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Core Services</span>
+      <h2>Construction Services Built Around Your Project</h2>
+      <p>End-to-end contracting and engineering services tailored for infrastructure and building projects of every scale.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🏗️</div>
+        <h3>Civil Construction</h3>
+        <p>Structured site development, earthworks and civil works executed with accountability from day one.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛣️</div>
+        <h3>Road & Highway Construction</h3>
+        <p>Roadways, highways and transport corridors built for durability, compliance and long service life.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏢</div>
+        <h3>Building Construction</h3>
+        <p>Offices, civic centers, commercial facilities and institutional buildings delivered to specification.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌉</div>
+        <h3>Infrastructure Development</h3>
+        <p>Bridges, utilities and broader public infrastructure systems that communities rely on every day.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💧</div>
+        <h3>Water & Drainage Works</h3>
+        <p>Water management, drainage and stormwater systems engineered for reliability and efficiency.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📐</div>
+        <h3>Project Management & Engineering</h3>
+        <p>Procurement, planning, supervision and commissioning support covering civil, mechanical and electrical works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag light">Why Choose Us</span>
+      <h2>Why Clients Trust Apex Engineering</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">01</div>
+        <h3>Professional Team</h3>
+        <p>Our experienced engineers, supervisors and crews are dedicated to exceptional results on every project.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">02</div>
+        <h3>Quality Workmanship</h3>
+        <p>We maintain the highest standards of quality in every aspect of our construction work — no shortcuts.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">03</div>
+        <h3>Reliability</h3>
+        <p>You can count on us to complete your project on time, within budget and to specification.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">04</div>
+        <h3>Safety First</h3>
+        <p>A culture of safety backed by rigorous procedures, training and site supervision on every job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section projects" id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Featured Projects</span>
+      <h2>Recent Work We're Proud Of</h2>
+      <p>A selection of infrastructure and building projects delivered with precision and care.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Highway rehabilitation project" />
+        <div class="project-info"><span>Roads & Highways</span><h3>Metro Highway Rehabilitation</h3></div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80" alt="Government office building" />
+        <div class="project-info"><span>Institutional Buildings</span><h3>Civic Administration Complex</h3></div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80" alt="Bridge and utilities infrastructure" />
+        <div class="project-info"><span>Infrastructure</span><h3>Riverside Bridge & Utilities</h3></div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1460574283810-2aab119d8511?auto=format&fit=crop&w=800&q=80" alt="Commercial building construction" />
+        <div class="project-info"><span>Commercial</span><h3>Business Tower — Structure & Fit-Out</h3></div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1431576901776-e539bd916ba2?auto=format&fit=crop&w=800&q=80" alt="Drainage and water works" />
+        <div class="project-info"><span>Water & Drainage</span><h3>Urban Stormwater Network</h3></div>
+      </div>
+      <div class="project-card reveal">
+        <img src="https://images.unsplash.com/photo-1503387837-b154d5074bd2?auto=format&fit=crop&w=800&q=80" alt="Site development works" />
+        <div class="project-info"><span>Site Development</span><h3>Industrial Estate Site Prep</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATES ============ -->
+<section class="section certs" id="certificates">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-tag">Certifications</span>
+      <h2>Certified for Quality, Safety & Environment</h2>
+      <p>Our certifications reflect a disciplined commitment to quality management, occupational health & safety, and environmental responsibility.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-badge">ISO</div>
+        <h3>ISO 9001:2015</h3>
+        <p>Quality Management Systems — certified processes for consistent, high-quality delivery.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">ISO</div>
+        <h3>ISO 14001:2015</h3>
+        <p>Environmental Management — responsible construction with minimized environmental impact.</p>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge">ISO</div>
+        <h3>ISO 45001:2018</h3>
+        <p>Occupational Health & Safety — a certified framework protecting every worker on site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="cta-banner">
+  <div class="container cta-inner reveal">
+    <div>
+      <h2>Have a project in mind? Let's build it together.</h2>
+      <p>Get a free consultation and detailed quotation from our engineering team.</p>
+    </div>
+    <a href="#contact" class="btn btn-light">Get a Free Quote</a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="section-tag">Contact Us</span>
+      <h2>Let's Talk About Your Project</h2>
+      <p>Reach out for quotations, tenders, partnerships or general inquiries. Our team responds within one business day.</p>
+      <div class="contact-item"><span class="ci-icon">📍</span><div><h4>Office Address</h4><p>16-E, Group-B, Kohinoor Flats, Susan Road, Madinah Town, Faisalabad</p></div></div>
+      <div class="contact-item"><span class="ci-icon">📞</span><div><h4>Phone</h4><p>0300-9664699</p></div></div>
+      <div class="contact-item"><span class="ci-icon">✉️</span><div><h4>Email</h4><p>naveedumer777@gmail.com</p></div></div>
+      <div class="contact-item"><span class="ci-icon">🕒</span><div><h4>Working Hours</h4><p>Mon – Sat: 8:00 AM – 6:00 PM</p></div></div>
+    </div>
+    <form class="contact-form reveal" id="quoteForm">
+      <h3>Request a Quotation</h3>
+      <div class="form-row">
+        <input type="text" placeholder="Full Name *" required />
+        <input type="tel" placeholder="Phone Number *" required />
+      </div>
+      <input type="email" placeholder="Email Address" />
+      <select required>
+        <option value="" disabled selected>Select a Service *</option>
+        <option>Civil Construction</option>
+        <option>Road & Highway Construction</option>
+        <option>Building Construction</option>
+        <option>Infrastructure Development</option>
+        <option>Water & Drainage Works</option>
+        <option>Project Management & Engineering</option>
+      </select>
+      <textarea rows="5" placeholder="Tell us about your project..."></textarea>
+      <button type="submit" class="btn btn-primary btn-full">Send Request</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#home" class="logo footer-logo">
+        <span class="logo-mark">A</span>
+        <span class="logo-text">APEX <em>Engineering Constructor</em></span>
+      </a>
+      <p>Reliable civil construction and engineering solutions — delivered with precision, compliance and long-term value.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <a href="#services">Civil Construction</a>
+      <a href="#services">Road & Highways</a>
+      <a href="#services">Building Construction</a>
+      <a href="#services">Infrastructure</a>
+      <a href="#services">Water & Drainage</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>16-E, Group-B, Kohinoor Flats, Susan Road, Madinah Town, Faisalabad</p>
+      <p>0300-9664699</p>
+      <p>naveedumer777@gmail.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Apex Engineering Constructor. All rights reserved.</p>
+    <p class="dev-credit">This website was made by <strong>Muhammad Faizan</strong> · <a href="mailto:faizzii676@gmail.com">faizzii676@gmail.com</a></p>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+<a href="https://wa.me/923009664699?text=Hello%20Apex%20Engineering%20Constructor!%20I%20would%20like%20to%20discuss%20a%20project."
+   class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M16 2.9C8.8 2.9 3 8.7 3 15.9c0 2.3.6 4.6 1.8 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.8 13-13S23.2 2.9 16 2.9zm0 23.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.8-1.7-3.8-1.7-5.9C5.2 10 10 5.2 16 5.2S26.8 10 26.8 15.9 22 26.6 16 26.6zm5.9-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/>
+  </svg>
+  <span class="whatsapp-tip">Chat with us</span>
+</a>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+<script>
+// ===== Navbar: shrink on scroll + active link =====
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a:not(.btn)');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  backToTop.classList.toggle('show', window.scrollY > 500);
+
+  // Active nav link highlighting
+  const pos = window.scrollY + 120;
+  let current = 'home';
+  sections.forEach(sec => { if (pos >= sec.offsetTop) current = sec.id; });
+  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+});
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ===== Mobile menu =====
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => { hamburger.classList.remove('open'); navLinks.classList.remove('open'); })
+);
+
+// ===== Hero slider (auto + dots) =====
+const slides = document.querySelectorAll('.hero-slide');
+const dotsWrap = document.getElementById('heroDots');
+let currentSlide = 0, slideTimer;
+
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Slide ' + (i + 1));
+  if (i === 0) b.classList.add('active');
+  b.addEventListener('click', () => goToSlide(i));
+  dotsWrap.appendChild(b);
+});
+const dots = dotsWrap.querySelectorAll('button');
+
+function goToSlide(i) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = i;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  resetTimer();
+}
+function nextSlide() { goToSlide((currentSlide + 1) % slides.length); }
+function resetTimer() { clearInterval(slideTimer); slideTimer = setInterval(nextSlide, 6000); }
+resetTimer();
+
+// ===== Animated counters =====
+const counters = document.querySelectorAll('.counter');
+let countersDone = false;
+const statsSection = document.querySelector('.stats');
+
+function animateCounters() {
+  counters.forEach(c => {
+    const target = +c.dataset.target;
+    const duration = 1800;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      c.textContent = Math.floor(target * (0.2 + 0.8 * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+      else c.textContent = target;
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// ===== Scroll reveal =====
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.closest('.stats') && !countersDone) { countersDone = true; animateCounters(); }
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== Contact form (demo handler) =====
+document.getElementById('quoteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const note = document.getElementById('formNote');
+  note.textContent = '✅ Thank you! Your request has been sent. We will contact you shortly.';
+  e.target.reset();
+  setTimeout(() => note.textContent = '', 6000);
+});
+
+</script>
+</body>
+</html>
